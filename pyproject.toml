@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "growt-huggingface"
+version = "0.1.0"
+description = "Growt structural audit for HuggingFace Transformers — TrainerCallback + Model Card integration"
+readme = "README.md"
+license = "MPL-2.0"
+requires-python = ">=3.9"
+dependencies = [
+    "growt-client>=0.2.0",
+    "torch>=2.0",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+transformers = ["transformers>=4.30"]
+hub = ["huggingface-hub>=0.20"]
+all = ["transformers>=4.30", "huggingface-hub>=0.20"]
+dev = ["pytest", "pytest-mock"]
+
+[tool.setuptools.packages.find]
+include = ["growt_huggingface*"]
